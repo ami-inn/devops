@@ -1,84 +1,123 @@
+# 3 — Virtual Machines & Virtualization
 
+This document covers virtual machines (VMs), hypervisors, benefits of virtualization for companies, setup instructions for VirtualBox with Ubuntu, and an introduction to the Linux file system.
 
-virtual machine
+---
 
-what is a virtual machine?
-A virtual machine (VM) is a software emulation of a physical computer that runs an operating system and applications just like a real computer.
-It allows multiple operating systems to run on a single physical machine by abstracting the hardware resources.
+## 💻 What is a Virtual Machine?
 
-with vitualization
-no seperate physical hardware needed for each os
-multiple os can run on same physical hardware
-better resource utilization
-isolation between different os instances
-easy to create, delete, and manage os instances
+A virtual machine (VM) is a software emulation of a physical computer that runs an operating system and applications just like a real computer. It allows multiple operating systems to run on a single physical machine by abstracting the hardware resources.
 
-hypervisor
-A hypervisor, also known as a virtual machine monitor (VMM), is software that creates and manages virtual machines.
-It sits between the physical hardware and the virtual machines, allocating resources and ensuring isolation.
-hypervisors out there
-vitual box oracle vmware open source
-virtualbox takes hardware resources from host os and allocates them to guest os
-create virtual cpu,virtural ram virtual disk for each virtual machine
-you can only give resoruces that are available on host os
-hardware resources are shared between host and guest os
-virtual machiens are completely isolated from each other meaning if one crashes others are unaffected
+### Benefits of virtualization
+- No separate physical hardware needed for each OS
+- Multiple OS can run on the same physical hardware
+- Better resource utilization
+- Isolation between different OS instances
+- Easy to create, delete, and manage OS instances
 
-benefits of vm
-learn and experiment with different os
-you dont need to buy separate hardware for each os also dont endanger host os
-test app on different os
+### Personal use benefits
+- Learn and experiment with different operating systems
+- No need to buy separate hardware for each OS
+- Test applications on different OS without endangering the host OS
 
-type 1 vs type 2 hypervisor
-type 1 hypervisor runs directly on physical hardware
-also called bare metal hypervisor
-more efficient better performance
-used in data centers cloud computing
-examples - vmware esxi microsoft hyper-v xen
-use for servers data centers cloud computing
+---
 
-type 2 hypervisor runs on top of host os
-easier to set up and use
-less efficient due to additional layer
-examples - virtualbox vmware workstation parallels desktop
-use for personal use development testing
-cloud platforms and virtualization
+## 🔧 Hypervisors
 
+A hypervisor, also known as a virtual machine monitor (VMM), is software that creates and manages virtual machines. It sits between the physical hardware and the virtual machines, allocating resources and ensuring isolation.
 
-what are the benefits for companies using virtualization ?
-cost savings - reduced need for physical hardware lowers capital and operational expenses
-scalability - easily scale resources up or down based on demand
-disaster recovery - quick recovery from hardware failures or disasters through VM snapshots and backups
-testing and development - create isolated environments for testing new software without affecting production systems
-legacy application support - run older applications on modern hardware by virtualizing outdated operating systems
-improved resource utilization - better use of hardware resources by running multiple VMs on a single physical server
-flexibility - easily move VMs between physical hosts for load balancing and maintenance
-abstraction of the os from hardware - easier management and deployment of applications across different environments
-without virtualization companies would need to maintain separate physical servers for each application or service leading to higher costs and complexity
-os is tightly coupled with hardware
-virtualization decouples os from hardware allowing greater flexibility and efficiency in it operations
-with virtualization  os as a portable file that can be easily moved copied and managed across different physical machines
-you can have backup of entire os including applications and data as a single file
-secure very easily
-portable
-not dependent on specific hardware
+### How hypervisors work
+- VirtualBox takes hardware resources from the host OS and allocates them to the guest OS
+- Creates virtual CPU, virtual RAM, and virtual disk for each virtual machine
+- You can only allocate resources that are available on the host OS
+- Hardware resources are shared between host and guest OS
+- Virtual machines are completely isolated from each other — if one crashes, others are unaffected
 
-install virtual box hypervisor
-setup ubuntu vm on virtual box
+### Type 1 Hypervisor (Bare Metal)
+- Runs directly on physical hardware
+- More efficient with better performance
+- Used in data centers and cloud computing
+- **Examples**: VMware ESXi, Microsoft Hyper-V, Xen
+- **Use cases**: Servers, data centers, cloud computing
 
-goal is to learn linux
-virtualbox is best vm tool for windows users to learn linux
-needs more hardware resources
-if you are on mac use utm app or parallels desktop for m1 macs
+### Type 2 Hypervisor (Hosted)
+- Runs on top of a host OS
+- Easier to set up and use
+- Less efficient due to additional OS layer
+- **Examples**: VirtualBox, VMware Workstation, Parallels Desktop
+- **Use cases**: Personal use, development, testing
 
-first download virtual box from oracle website
-install virtual box
-download ubuntu iso from ubuntu website
-create new vm in virtual box
-allocate hardware resources to vm
-attach ubuntu iso to vm
-start vm and install ubuntu os
-after installation remove iso from vm settings
-start using ubuntu vm on virtual box
+---
 
-linux file systems
+## 🏢 Business Benefits of Virtualization
+
+### Key advantages for companies
+- **Cost savings** — Reduced need for physical hardware lowers capital and operational expenses
+- **Scalability** — Easily scale resources up or down based on demand
+- **Disaster recovery** — Quick recovery from hardware failures or disasters through VM snapshots and backups
+- **Testing and development** — Create isolated environments for testing new software without affecting production systems
+- **Legacy application support** — Run older applications on modern hardware by virtualizing outdated operating systems
+- **Improved resource utilization** — Better use of hardware resources by running multiple VMs on a single physical server
+- **Flexibility** — Easily move VMs between physical hosts for load balancing and maintenance
+- **Hardware abstraction** — OS is decoupled from hardware, allowing easier management and deployment
+
+### Before vs. After virtualization
+- **Without virtualization**: Companies need separate physical servers for each application or service, leading to higher costs and complexity. OS is tightly coupled with hardware.
+- **With virtualization**: OS becomes a portable file that can be easily moved, copied, and managed across different physical machines. Enables backups of entire OS (including applications and data) as a single file. More secure, portable, and not dependent on specific hardware.
+
+---
+
+## ⚙️ Setting Up VirtualBox with Ubuntu
+
+### Goal
+Learn Linux using virtualization tools.
+
+### Recommended tools
+- **Windows users**: VirtualBox (best VM tool for learning Linux)
+- **Mac users (M1/M2)**: UTM app or Parallels Desktop
+- **Note**: VirtualBox needs more hardware resources
+
+### Installation steps
+1. Download VirtualBox from the Oracle website
+2. Install VirtualBox on your system
+3. Download Ubuntu ISO from the Ubuntu website
+4. Create a new VM in VirtualBox
+5. Allocate hardware resources to the VM (CPU, RAM, disk)
+6. Attach the Ubuntu ISO to the VM
+7. Start the VM and install Ubuntu OS
+8. After installation, remove the ISO from VM settings
+9. Start using your Ubuntu VM on VirtualBox
+
+---
+
+## 📁 Linux File System
+
+### Structure overview
+Linux uses a hierarchical tree structure with a single root directory.
+
+### Windows vs. Linux
+- **Windows**: No single root directory; each drive has its own root (C:\, D:\, etc.)
+- **Linux**: Everything starts from a single root directory `/`
+
+### Important directories
+- `/` — Root directory (top of the hierarchy)
+- `/home` — User home directories
+- `/bin` — Essential command binaries
+- `/sbin` — System binaries
+- `/usr` — User programs and data
+- `/usr/local` — Locally installed software
+- `/lib` — Shared libraries and modules
+- `/var` — Variable data files
+/opt - optional software packages third party apps 
+/etc - system configuration files
+/tmp - temporary files
+/dev - device files like hard drives printers mouse keyboard
+/boot - boot loader files   never touch unless you know what you are doing
+/proc - process and kernel information
+/mnt - mount points for external devices for temporary mounting
+/media - mount points for removable media
+swap partition - used for virtual memory
+used when physical ram is full
+improves system performance
+not part of file system hierarchy
+
